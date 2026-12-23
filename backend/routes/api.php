@@ -1,0 +1,12 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->group(function(){
+    Route::prefix('auth')->group(function() {
+       Route::POST('register', [\App\Http\Controllers\AuthController::class, 'register']);
+        Route::POST('login', [\App\Http\Controllers\AuthController::class, 'login']);
+        Route::POST('logout', [\App\Http\Controllers\AuthController::class, 'logout'])->middleware('auth:sanctum');
+    });
+});
